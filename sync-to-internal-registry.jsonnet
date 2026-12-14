@@ -12,7 +12,7 @@ local makeImages(config) = [
   if std.objectHas(versions, image)
 ];
 
-local upstreamImage(image) = '%s' % [image.name];
+local upstreamImage(image) ='%s:v%s' % [std.split(image.name, ':')[0], image.version];
 local downstreamImage(registry, image) = '%s/%s' % [registry, l.imageName(image.name)];
 
 local pullPush(image, newRegistry) = [
