@@ -9,14 +9,18 @@ set -o pipefail
 
 # Make sure to use project tooling
 PATH="$(pwd)/tmp/bin:${PATH}"
+REPOSITORY="${REPOSITORY:-}"
 
 # Make sure to start with a clean 'manifests' dir
 rm -rf manifests
 mkdir -p manifests/setup
 [ ! -d vendor ] && echo 'update vendor' && jb update
 # Calling gojsontoyaml is optional, but we would like to generate yaml, not json
-jsonnet -J vendor -m manifests "${1-main.jsonnet}" | xargs -I{} sh -c 'cat {} | gojsontoyaml > {}.yaml' -- {}
-
+if [[ -n "${REPOSITORY}" ]];then
+    jsonnet -J vendor --ext-str repository="${REPOSITORY}" -m manifests "custom/${1-main.jsonnet}" | xargs -I{} sh -c 'cat {} | gojsontoyaml > {}.yaml' -- {} 
+else
+    jsonnet -J vendor -m manifests "${1-main.jsonnet}" | xargs -I{} sh -c 'cat {} | gojsontoyaml > {}.yaml' -- {}   
+fi
 # Make sure to remove json files
 find manifests -type f ! -name '*.yaml' -delete
 

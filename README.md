@@ -55,3 +55,19 @@ kubectl delete --ignore-not-found=true -f manifests-agent/ -f manifests-agent/se
 ```shell
 ./prometheus  --web.enable-remote-write-receiver --storage.tsdb.retention.time=15d
 ```
+
+### 如果要使用私有仓库可以使用下面命令生成
+将输出的镜像转存到私有的仓库中
+```
+jb update
+jsonnet -J vendor -S --tla-str repository=harbor.test.com/base sync-to-internal-registry.jsonnet
+```
+重新生成
+```
+REPOSITORY=harbor.test.com/base ./build.sh
+```
+重新生成agent(可选)
+```
+REPOSITORY=harbor.test.com/base ./build-agent.sh
+```
+
