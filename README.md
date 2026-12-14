@@ -1,6 +1,15 @@
 # kube-prometheus
 根据kube-prometheus，自定义了prometheus的组建
 
+### 构建环境需要
+1. jsonnnet
+安装文档参考: https://github.com/google/jsonnet
+2. jb
+安装文档参考: https://github.com/jsonnet-bundler/jsonnet-bundler
+3. gojsontoyaml需要go环境
+```
+go install github.com/brancz/gojsontoyaml@latest
+```
 ### 重新生成执行
 ```shell
 ./build.sh

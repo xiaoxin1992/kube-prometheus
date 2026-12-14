@@ -1,13 +1,3 @@
-local version = {
-  "kubeStateMetrics": "2.18.0",
-  "nodeExporter": "1.11.1",
-  "prometheus": "3.11.3",
-  "prometheusAdapter": "0.12.0",
-  "prometheusOperator": "0.91.0",
-  "kubeRbacProxy": "0.22.0",
-  "configmapReload": "0.15.0",
-};
-
 local kp =
   (import 'kube-prometheus/main.libsonnet') +
   // Uncomment the following imports to enable its patches
@@ -22,7 +12,15 @@ local kp =
     values+:: {
       common+: {
         namespace: 'monitoring',
-        versions: version
+        versions: {
+          kubeStateMetrics: error 'must provide version',
+          nodeExporter: error 'must provide version',
+          prometheus: error 'must provide version',
+          prometheusAdapter: error 'must provide version',
+          prometheusOperator: error 'must provide version',
+          kubeRbacProxy: error 'must provide version',
+          configmapReload: error 'must provide version',
+        } + (import 'versions.json')
       },
     },
     nodeExporter+: {networkPolicy:: {}, prometheusRule::{}},

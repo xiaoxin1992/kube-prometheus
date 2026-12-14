@@ -1,0 +1,9 @@
+ {
+  "kubeStateMetrics": "2.20.0",
+  "nodeExporter": "1.13.1",
+  "prometheus": "3.13.7",
+  "prometheusAdapter": "0.12.0",
+  "prometheusOperator": "0.94.1",
+  "kubeRbacProxy": "0.23.0",
+  "configmapReload": "0.15.0"
+}

@@ -22,7 +22,15 @@ local kp =
     values+:: {
       common+: {
         namespace: 'monitoring',
-        versions: version
+        versions: {
+          kubeStateMetrics: error 'must provide version',
+          nodeExporter: error 'must provide version',
+          prometheus: error 'must provide version',
+          prometheusAdapter: error 'must provide version',
+          prometheusOperator: error 'must provide version',
+          kubeRbacProxy: error 'must provide version',
+          configmapReload: error 'must provide version',
+        } + (import 'versions.json')
       },
     },
     nodeExporter+: {networkPolicy:: {}, prometheusRule::{}},

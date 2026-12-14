@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/instance: k8s
     app.kubernetes.io/name: prometheus
     app.kubernetes.io/part-of: kube-prometheus
-    app.kubernetes.io/version: 3.11.3
+    app.kubernetes.io/version: 3.13.7
   name: k8s
   namespace: monitoring
 spec:
@@ -21,7 +21,7 @@ spec:
     name: prometheus
   enableFeatures: []
   externalLabels: {}
-  image: quay.io/prometheus/prometheus:v3.11.3
+  image: quay.io/prometheus/prometheus:v3.13.7
   nodeSelector:
     kubernetes.io/os: linux
   podMetadata:
@@ -30,7 +30,7 @@ spec:
       app.kubernetes.io/instance: k8s
       app.kubernetes.io/name: prometheus
       app.kubernetes.io/part-of: kube-prometheus
-      app.kubernetes.io/version: 3.11.3
+      app.kubernetes.io/version: 3.13.7
   podMonitorNamespaceSelector: {}
   podMonitorSelector: {}
   probeNamespaceSelector: {}
@@ -51,4 +51,4 @@ spec:
   serviceDiscoveryRole: EndpointSlice
   serviceMonitorNamespaceSelector: {}
   serviceMonitorSelector: {}
-  version: 3.11.3
+  version: 3.13.7
