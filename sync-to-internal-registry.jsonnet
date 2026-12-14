@@ -13,7 +13,7 @@ local makeImages(config) = [
 ];
 
 local upstreamImage(image) ='%s:v%s' % [std.split(image.name, ':')[0], image.version];
-local downstreamImage(registry, image) = '%s/%s' % [registry, l.imageName(image.name)];
+local downstreamImage(registry, image) = '%s/%s' % [registry, l.imageName('%s:v%s' % [std.split(image.name, ':')[0], image.version])];
 
 local pullPush(image, newRegistry) = [
   'docker pull %s' % upstreamImage(image),
