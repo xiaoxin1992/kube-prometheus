@@ -34,6 +34,7 @@ local kp =
             spec+: {
               alerting:: {},
               replicas: 1,
+              ruleSelector:: {},
               containers+: [
                 {
                   name: 'prometheus',
