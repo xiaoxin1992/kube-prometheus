@@ -33,6 +33,7 @@ local kp =
           prometheus+: {
             spec+: {
               alerting:: {},
+              replicas: 1,
               containers+: [
                 {
                   name: 'prometheus',
